@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тятятский переводчик</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#1e1e2f,#2c2c54);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  width:420px;
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+  text-align:center;
+}
+
+textarea{
+  width:100%;
+  height:120px;
+  border-radius:10px;
+  border:none;
+  padding:10px;
+  font-size:16px;
+  resize:none;
+}
+
+.result{
+  margin-top:15px;
+  padding:10px;
+  background:rgba(0,0,0,0.3);
+  border-radius:10px;
+  min-height:50px;
+  word-wrap:break-word;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💠 Тятятский переводчик</h1>
+
+  <textarea id="input" placeholder="Введите текст..."></textarea>
+
+  <div class="result" id="output"></div>
+</div>
+
+<script>
+const map = {
+"А":"Э","Б":"Ю","В":"Я","Г":"Ы","Д":"Ь","Е":"Ъ","Ё":"Щ",
+"Ж":"Ш","З":"Ч","И":"Ц","Й":"Х","К":"Ф","Л":"У","М":"Т",
+"Н":"С","О":"Р","П":"Н","Р":"О","С":"М","Т":"Л","У":"К",
+"Ф":"Й","Х":"И","Ц":"З","Ч":"Ж","Ш":"Ё","Щ":"Е","Ъ":"Д",
+"Ы":"Г","Ь":"В","Э":"Б","Ю":"А","Я":"П"
+};
+
+const lowerMap = {};
+for (let k in map){
+  lowerMap[k.toLowerCase()] = map[k].toLowerCase();
+}
+
+document.getElementById("input").addEventListener("input", function(){
+  let text = this.value;
+  let result = "";
+
+  for (let char of text){
+    if(map[char]) result += map[char];
+    else if(lowerMap[char]) result += lowerMap[char];
+    else result += char;
+  }
+
+  document.getElementById("output").innerText = result;
+});
+</script>
+
+</body>
+</html>
